@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Kiểm Tra: Đào Tạo Thiết Bị Private Room — NEON NEST</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #080611;
+            --bg-card: rgba(18, 14, 30, 0.85);
+            --border-neon: rgba(236, 72, 153, 0.35);
+            --border-neon-hover: rgba(236, 72, 153, 0.8);
+            --neon-pink: #ec4899;
+            --neon-purple: #a855f7;
+            --neon-cyan: #06b6d4;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(236, 72, 153, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(236, 72, 153, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            /* Prevent text selection to discourage casual copying */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            width: 100%;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.25rem;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(236, 72, 153, 0.6);
+        }
+
+        .hotline {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hotline span {
+            color: #fff;
+            font-weight: 700;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 750px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-neon);
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.15), inset 0 0 20px rgba(236, 72, 153, 0.05);
+            border-radius: 16px;
+            backdrop-filter: blur(12px);
+            padding: 40px;
+            position: relative;
+        }
+
+        /* Screen States */
+        .screen {
+            display: none;
+        }
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Start Screen */
+        .badge-sub {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            color: var(--neon-purple);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: #fff;
+            line-height: 1.3;
+        }
+
+        .desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        .form-input {
+            width: 100%;
+            background: rgba(8, 6, 17, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 14px 18px;
+            color: #fff;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            -webkit-user-select: text;
+            user-select: text;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 12px rgba(236, 72, 153, 0.3);
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+            border: none;
+            border-radius: 10px;
+            padding: 16px;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(236, 72, 153, 0.4);
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.95;
+            box-shadow: 0 4px 25px rgba(236, 72, 153, 0.7);
+            transform: translateY(-1px);
+        }
+
+        .notice-box {
+            background: rgba(236, 72, 153, 0.05);
+            border: 1px dashed rgba(236, 72, 153, 0.3);
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 25px;
+            line-height: 1.5;
+        }
+
+        .notice-box span {
+            color: var(--neon-pink);
+            font-weight: 600;
+        }
+
+        /* Quiz Header bar */
+        .quiz-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .progress-indicator {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .timer-display {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            padding: 6px 14px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Question Box */
+        .question-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .question-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.8rem;
+            color: var(--neon-purple);
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .question-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.5;
+            color: #fff;
+        }
+
+        /* Options list */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .option-item {
+            background: rgba(8, 6, 17, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 16px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+        }
+
+        .option-item:hover {
+            border-color: var(--border-neon-hover);
+            background: rgba(236, 72, 153, 0.04);
+        }
+
+        .option-item.selected {
+            border-color: var(--neon-pink);
+            background: rgba(236, 72, 153, 0.1);
+            box-shadow: 0 0 12px rgba(236, 72, 153, 0.2);
+        }
+
+        .option-radio {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--text-muted);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .option-item.selected .option-radio {
+            border-color: var(--neon-pink);
+            background: var(--neon-pink);
+            box-shadow: 0 0 8px var(--neon-pink);
+        }
+
+        .option-item.selected .option-radio::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: #fff;
+            border-radius: 50%;
+        }
+
+        /* Review results styling */
+        .option-item.correct {
+            border-color: #10b981 !important;
+            background: rgba(16, 185, 129, 0.15) !important;
+        }
+        .option-item.incorrect {
+            border-color: #ef4444 !important;
+            background: rgba(239, 68, 68, 0.15) !important;
+        }
+
+        .btn-next {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 14px 28px;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            float: right;
+        }
+
+        .btn-next:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #fff;
+        }
+
+        /* Results Screen */
+        .results-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .score-display-card {
+            background: rgba(236, 72, 153, 0.08);
+            border: 1px solid var(--neon-pink);
+            border-radius: 14px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.2);
+        }
+
+        .score-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 15px var(--neon-pink);
+            margin-bottom: 5px;
+        }
+
+        .score-text {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .review-container {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 5px;
+            margin-bottom: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .review-card {
+            background: rgba(8, 6, 17, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 16px;
+            font-size: 0.9rem;
+        }
+
+        .review-card.is-correct {
+            border-left: 4px solid #10b981;
+        }
+
+        .review-card.is-incorrect {
+            border-left: 4px solid #ef4444;
+        }
+
+        .review-q-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .review-ans-detail {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .review-ans-detail span {
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        footer span {
+            color: var(--neon-pink);
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.1);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(236, 72, 153, 0.3);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">NEON NEST</div>
+        <div class="hotline">Hotline: <span>0981 067 768</span></div>
+    </header>
+
+    <main>
+        <div class="container">
+            
+            <!-- SCREEN 1: LOGIN / INFO -->
+            <div id="screen-login" class="screen active">
+                <div class="badge-sub">Neon Nest Music Box — Đào tạo thiết bị</div>
+                <h1 class="title">Bài kiểm tra: Kiến thức Thiết bị Private Room</h1>
+                <p class="desc">40 tình huống & câu hỏi thực tế · Thời gian làm bài: 20 phút · Vui lòng nhập đầy đủ thông tin để bắt đầu.</p>
+                
+                <form id="info-form">
+                    <div class="form-group">
+                        <label for="input-name">Họ và tên thí sinh</label>
+                        <input type="text" id="input-name" class="form-input" placeholder="VD: Nguyễn Văn A" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="input-phone">Số điện thoại</label>
+                        <input type="tel" id="input-phone" class="form-input" placeholder="VD: 0981067768" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="input-mail">Email (Gmail)</label>
+                        <input type="email" id="input-mail" class="form-input" placeholder="VD: name@gmail.com" required>
+                    </div>
+                    <button type="submit" class="btn-primary" onclick="playSound('click')">▶ Bắt đầu làm bài</button>
+                </form>
+
+                <div class="notice-box">
+                    <span>Lưu ý:</span> Bài thi có <span>40 câu trắc nghiệm</span>, thời gian làm bài <span>20 phút</span>. Hết giờ hệ thống sẽ tự động nộp bài. Mỗi câu chỉ được chọn 1 đáp án. Kết quả sẽ hiển thị ngay sau khi nộp bài kèm phân tích đúng/sai từng câu.
+                </div>
+            </div>
+
+            <!-- SCREEN 2: QUIZ RUNNING -->
+            <div id="screen-quiz" class="screen">
+                <div class="quiz-top-bar">
+                    <div class="progress-indicator" id="progress-text">Câu 1 / 40</div>
+                    <div class="timer-display">⏱ <span id="timer-countdown">20:00</span></div>
+                </div>
+
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="progress-fill"></div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-meta" id="q-device-meta">Thiết bị 1: Tivi Xiaomi</div>
+                    <div class="question-title" id="q-text">Đang tải câu hỏi...</div>
+                </div>
+
+                <div class="options-list" id="options-container">
+                    <!-- Options populated dynamically -->
+                </div>
+
+                <button type="button" class="btn-next" id="btn-next-q" onclick="playSound('click')">Câu sau ▶</button>
+            </div>
+
+            <!-- SCREEN 3: RESULTS -->
+            <div id="screen-results" class="screen">
+                <div class="results-header">
+                    <div class="badge-sub">Hoàn thành bài kiểm tra</div>
+                    <h1 class="title">Kết quả đánh giá năng lực</h1>
+                </div>
+
+                <div class="score-display-card">
+                    <div class="score-number" id="final-score-val">0/40</div>
+                    <div class="score-text" id="final-score-remark">Đang tổng hợp kết quả...</div>
+                </div>
+
+                <div class="badge-sub" style="margin-bottom: 10px;">Chi tiết đáp án đúng / sai:</div>
+                <div class="review-container" id="review-list-container">
+                    <!-- Review items populated dynamically -->
+                </div>
+
+                <button type="button" class="btn-primary" onclick="playSound('click'); location.reload()">🔄 Làm lại bài thi</button>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        Created by Neon Nest Music Box - 0981067768
+    </footer>
+
+    <script>
+        /* ============================================================
+           WEB AUDIO API - SỐNG ĐỘNG ÂM THANH TƯƠNG TÁC (KHÔNG CẦN FILE NGOÀI)
+           ============================================================ */
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            const now = audioCtx.currentTime;
+
+            if (type === 'click') {
+                // Sound click nhẹ nhàng
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(600, now);
+                osc.frequency.exponentialRampToValueAtTime(300, now + 0.05);
+                gainNode.gain.setValueAtTime(0.15, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+                osc.start(now);
+                osc.stop(now + 0.05);
+            } else if (type === 'select') {
+                // Sound chọn đáp án
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(440, now);
+                osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
+                gainNode.gain.setValueAtTime(0.2, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+                osc.start(now);
+                osc.stop(now + 0.08);
+            } else if (type === 'success') {
+                // Sound hoàn thành
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, now); // C5
+                osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+                gainNode.gain.setValueAtTime(0.2, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                osc.start(now);
+                osc.stop(now + 0.4);
+            }
+        }
+
+        /* ============================================================
+           BẢO MẬT: KHÓA CHUỘT PHẢI & PHÍM TẮT F12 / XEM MÃ NGUỒN
+           ============================================================ */
+        // Chặn chuột phải
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            alert('⚠️ Thao tác chuột phải đã bị khóa bởi hệ thống bảo mật Neon Nest.');
+        });
+
+        // Chặn các phím tắt mở Developer Tools (F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U, v.v.)
+        document.addEventListener('keydown', function(e) {
+            if (
+                e.key === 'F12' || 
+                (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) ||
+                (e.ctrlKey && (e.key === 'U' || e.key === 'u' || e.key === 'S' || e.key === 's'))
+            ) {
+                e.preventDefault();
+                alert('⚠️ Tính năng xem mã nguồn và phím tắt quản trị bị vô hiệu hóa.');
+                return false;
+            }
+        });
+
+        // FULL 40 QUESTIONS DATASET
+        const quizData = [
+            {
+                device: "Thiết bị 1: Tivi Xiaomi",
+                question: "Đối với thiết bị Tivi Xiaomi, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Chạy hệ điều hành Android TV phiên bản cũ không hỗ trợ Google Play",
+                    "Chạy hệ điều hành Google TV",
+                    "Chạy hệ điều hành Tizen OS độc quyền của thương hiệu Samsung",
+                    "Sử dụng giao diện Fire OS tùy biến riêng cho thiết bị thông minh"
+                ],
+                correct: 1
+            },
+            {
+                device: "Thiết bị 1: Tivi Xiaomi",
+                question: "Đối với thiết bị Tivi Xiaomi, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Chỉ cần kết nối số điện thoại chính chủ để kích hoạt lúc đầu",
+                    "Sử dụng tài khoản ID riêng do hệ thống cửa hàng cung cấp sẵn",
+                    "Cần tài khoản gmail để thiết lập khi sử dụng lần đầu tiên",
+                    "Không cần tài khoản nào cả, chỉ cần cắm mạng là tự động vào thẳng giao diện"
+                ],
+                correct: 2
+            },
+            {
+                device: "Thiết bị 1: Tivi Xiaomi",
+                question: "Đối với thiết bị Tivi Xiaomi, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Bật trực tiếp bằng nút nguồn cứng ẩn ở cạnh bên phải dưới màn hình",
+                    "Sử dụng máy tính bảng điều khiển chung để bật nguồn từ xa",
+                    "Tự động bật lên ngay khi có khách mở cửa bước vào phòng",
+                    "Bật bằng điều khiển tivi xaomi"
+                ],
+                correct: 3
+            },
+            {
+                device: "Thiết bị 2: Đôi loa Eduac treo tường",
+                question: "Đối với thiết bị Đôi loa Eduac treo tường, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Chất lượng âm thanh ở mức tốt, hàng cao cấp",
+                    "Chất lượng âm thanh ở mức trung bình, dòng phổ thông giá rẻ",
+                    "Chất lượng âm thanh chỉ phục vụ thông báo, không nghe nhạc được",
+                    "Là hàng nội địa cũ, độ bền thấp và dễ bị rè khi mở lớn"
+                ],
+                correct: 0
+            },
+            {
+                device: "Thiết bị 2: Đôi loa Eduac treo tường",
+                question: "Đối với thiết bị Đôi loa Eduac treo tường, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Chỉ phát âm thanh khi nhân viên bật công tắc nguồn riêng trên tường",
+                    "Tự động phát âm thanh khi có tín hiệu từ micro",
+                    "Yêu cầu phải kết nối bluetooth thủ công bằng điện thoại mỗi lần phát",
+                    "Tự động phát âm thanh khi nhận tín hiệu từ tivi phát ra"
+                ],
+                correct: 1
+            },
+            {
+                device: "Thiết bị 2: Đôi loa Eduac treo tường",
+                question: "Đối với thiết bị Đôi loa Eduac treo tường, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Chỉ nhận tín hiệu độc lập từ máy tính bảng chọn bài",
+                    "Nhận tín hiệu trực tiếp từ dây cắm trực tiếp từ cổng quang học tivi",
+                    "Tự động phát âm thanh khi có tín hiệu từ âm ly",
+                    "Chỉ phát khi có dòng điện kích hoạt từ tủ kỹ thuật tổng"
+                ],
+                correct: 2
+            },
+            {
+                device: "Thiết bị 2: Đôi loa Eduac treo tường",
+                question: "Đối với thiết bị Đôi loa Eduac treo tường, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Loa luôn phát âm thanh liên tục không ngừng nghỉ 24/7",
+                    "Loa tự động phát nhạc nền mặc định khi phòng trống khách",
+                    "Loa chỉ phát tiếng hú khi micro đặt quá gần loa",
+                    "Loa không phát âm thanh"
+                ],
+                correct: 3
+            },
+            {
+                device: "Thiết bị 3: Hệ thống đèn nháy",
+                question: "Đối với thiết bị Hệ thống đèn nháy, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Hệ thống đèn nháy tạo ánh sáng nhiều màu bật bằng công tắc quả nhót riêng sau tủ âm ly",
+                    "Bật bằng công tắc cảm ứng gắn trực tiếp ngay cạnh cửa ra vào phòng",
+                    "Điều khiển tự động bật/tắt bằng remote tivi cùng hệ thống",
+                    "Được kích hoạt tự động theo nhịp điệu bài hát đang phát trên đầu box"
+                ],
+                correct: 0
+            },
+            {
+                device: "Thiết bị 3: Hệ thống đèn nháy nhiều màu",
+                question: "Đối với thiết bị Hệ thống đèn nháy nhiều màu tạo hiệu ứng, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Đèn nháy đơn sắc màu vàng ấm nằm ẩn dọc chân tường phòng",
+                    "Đèn nháy nhiều màu nằm trên trần nhà",
+                    "Hệ thống đèn LED dây hắt sáng gắn chìm xung quanh khung gương",
+                    "Đèn chớp nháy đổi màu liên tục gắn trực tiếp trên tường sát màn hình"
+                ],
+                correct: 1
+            },
+            {
+                device: "Thiết bị 3: Hệ thống đèn nháy",
+                question: "Đối với thiết bị Hệ thống đèn nháy, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Chỉ bật khi khách hàng yêu cầu khẩn thiết nhiều lần mới được phép mở",
+                    "Nhân viên tuyệt đối không được tự ý đề xuất mà phải để khách tự tìm hiểu",
+                    "Nhân viên chủ động hỏi khách hàng có cần sử dụng đèn màu tăng hiệu ứng hay không",
+                    "Chỉ sử dụng trong các dịp lễ tết đặc biệt hoặc phòng VIP lớn"
+                ],
+                correct: 2
+            },
+            {
+                device: "Thiết bị 4: Hệ thống cấp khí tươi",
+                question: "Đối với thiết bị Hệ thống cấp khí tươi, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Chỉ giới thiệu khi khách hàng có phàn nàn trực tiếp về mùi trong phòng",
+                    "Không cần nhắc đến vì hệ thống hoạt động ngầm tự động hoàn toàn",
+                    "Chỉ bật hệ thống khi phòng có số lượng khách đông trên 10 người",
+                    "Luôn giới thiệu với khách hàng từng phòng đều có khí tươi chuyển vào lưu thông"
+                ],
+                correct: 3
+            },
+            {
+                device: "Thiết bị 4: Hệ thống cấp khí tươi",
+                question: "Đối với thiết bị Hệ thống cấp khí tươi, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Hệ thống khí tươi khiến phòng dễ chịu không ngột ngạt",
+                    "Hệ thống khí tươi giúp làm lạnh nhanh phòng thay thế điều hòa",
+                    "Làm nhiệm vụ chính là hút khói thuốc lá bay thẳng lên mái nhà",
+                    "Giúp giảm tiếng ồn từ bên ngoài vọng vào không gian phòng"
+                ],
+                correct: 0
+            },
+            {
+                device: "Thiết bị 5: Cảm biến khói (báo cháy)",
+                question: "Đối với thiết bị Cảm biến khói (báo cháy), phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Cảm biến báo khói gắn âm tường gần vị trí công tắc điện",
+                    "Cảm biến báo khói treo trên trần nhà",
+                    "Được tích hợp chung bên trong thiết bị điều hòa không khí",
+                    "Lắp đặt ngay phía trên cửa sổ thông gió của phòng"
+                ],
+                correct: 1
+            },
+            {
+                device: "Thiết bị 5: Cảm biến khói (báo cháy)",
+                question: "Đối với thiết bị Cảm biến khói (báo cháy), phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Chỉ khói từ lửa thật mới kích hoạt, khói thuốc lá điện tử không ảnh hưởng",
+                    "Khói từ hơi lạnh điều hòa sẽ kích hoạt Cảm biến khói",
+                    "Khói từ thuốc lá điện tử, đốt pháo hoa sinh nhật sẽ gây báo động",
+                    "Khi cảm biến kích hoạt, hệ thống chỉ cảnh báo đèn nhấp nháy tại chỗ chứ không hú còi"
+                ],
+                correct: 2
+            },
+            {
+                device: "Thiết bị 5: Cảm biến khói (báo cháy)",
+                question: "Đối với thiết bị Cảm biến khói (báo cháy), phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Chuông báo cháy chỉ kêu riêng tại phòng đó để nhân viên xử lý nội bộ",
+                    "Chuông báo cháy tổng đặt ở quầy lễ tân tầng trệt, không đặt ở cầu thang",
+                    "Khi có dấu hiệu, hệ thống sẽ tự động gọi điện báo cho quản lý ca",
+                    "Chuông báo cháy tổng ở cầu thang, một phòng có dấu hiệu sẽ phát chuông báo cháy tổng"
+                ],
+                correct: 3
+            },
+            {
+                device: "Thiết bị 6: Tủ kỹ thuật",
+                question: "Đối với thiết bị Tủ kỹ thuật, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Nhân viên luôn khóa vì chỉ cần để mở khách hàng sẽ thay đổi mọi thông số dẫn tới không sử dụng được luôn",
+                    "Nhân viên có thể để ngỏ cửa tủ nếu phòng có khách quen tin tưởng",
+                    "Chỉ khóa tủ vào cuối ngày khi kết thúc ca làm việc",
+                    "Khách hàng có thể tự mở tủ bằng mật khẩu chung được dán sẵn"
+                ],
+                correct: 0
+            },
+            {
+                device: "Thiết bị 6: Tủ kỹ thuật",
+                question: "Đối với thiết bị Tủ kỹ thuật, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Nhân viên mở bằng mã số điện tử cài đặt sẵn trên ổ khóa cửa tủ",
+                    "Nhân viên mở bằng chìa mang theo, thao tác xong khóa lại luôn",
+                    "Sử dụng thẻ từ chung của phòng để quét mở tủ nhanh chóng",
+                    "Chìa khóa tủ được để cố định trên móc ngay cạnh cửa để tiện thao tác"
+                ],
+                correct: 1
+            },
+            {
+                device: "Thiết bị 6: Tủ kỹ thuật",
+                question: "Đối với thiết bị Tủ kỹ thuật, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Để điều khiển điều hòa bên ngoài cho khách hàng tự chủ động điều chỉnh",
+                    "Cho phép khách giữ điều khiển điều hòa trong suốt thời gian sử dụng",
+                    "Tủ luôn cất điều khiển tivi, box, điều khiển điều hòa, khi khách hàng cần chỉnh điều hòa nhân viên sẽ lên mở tủ và chỉnh sau đó lại cất để kiểm soát nhiệt độ tối ưu 26-28 độ, mức nhiệt này tiết kiệm điện",
+                    "Kiểm soát nhiệt độ tối ưu ở mức thấp 18-20 độ để làm lạnh nhanh"
+                ],
+                correct: 2
+            },
+            {
+                device: "Thiết bị 7: Box Tivi Xiaomi Gen 3",
+                question: "Đối với thiết bị Box Tivi Xiaomi Gen 3, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Bản quyền ứng dụng phải gia hạn theo tháng bằng tài khoản công ty",
+                    "Bản quyền được tính phí theo số lượng bài hát khách chọn sử dụng",
+                    "Thiết bị dùng bản dùng thử và phải cập nhật mã active mỗi tuần",
+                    "Box được trang bị bản quyền vĩnh viễn, gắn theo thiết bị"
+                ],
+                correct: 3
+            },
+            {
+                device: "Thiết bị 7: Box Tivi Xiaomi Gen 3",
+                question: "Đối với thiết bị Box Tivi Xiaomi Gen 3, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Có app Karaoke SKPlayer",
+                    "Chạy app YouTube thuần túy không tích hợp phần mềm karaoke nào khác",
+                    "Sử dụng app chọn bài hát bên thứ ba là Smart Karaoke Player online",
+                    "Không cần cài app mà phát trực tiếp qua trình duyệt web của tivi"
+                ],
+                correct: 0
+            },
+            {
+                device: "Thiết bị 8: Máy tính bảng Samsung Galaxy A11",
+                question: "Đối với thiết bị Máy tính bảng Samsung Galaxy A11, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Chỉ được phép sử dụng cố định một chức năng chọn bài, cấm mở rộng",
+                    "Có thể mở rộng thêm chức năng trong tương lai",
+                    "Thiết bị cấu hình yếu không cho phép cài thêm bất kỳ ứng dụng nào khác",
+                    "Sẽ bị khóa tính năng hệ thống nếu có tác động thay đổi phần mềm"
+                ],
+                correct: 1
+            },
+            {
+                device: "Thiết bị 9: Sạc máy tính bảng",
+                question: "Đối với thiết bị Sạc máy tính bảng, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Dây sạc màu đen để tự do bên ngoài bàn để khách tự cắm khi cần",
+                    "Nhân viên được phép tháo rút dây sạc mang đi vệ sinh định kỳ hàng ngày",
+                    "Dây sạc type C màu trắng luôn để sẵn trong tủ kỹ thuật, chỉ cần cắm, không tháo rút hay di chuyển dây",
+                    "Dây sạc để ở bàn lễ tân và mang vào mỗi khi khách có yêu cầu sạc pin"
+                ],
+                correct: 2
+            },
+            {
+                device: "Thiết bị 9: Sạc máy tính bảng",
+                question: "Đối với thiết bị Sạc máy tính bảng, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Chỉ rút sạc ra hoàn toàn khi phòng có khách vào sử dụng dịch vụ",
+                    "Luôn rút sạc ra cất đi để tránh cháy nổ bất kể phòng có khách hay không",
+                    "Chỉ cắm sạc vào khung giờ ban đêm khi quán đóng cửa nghỉ ngơi",
+                    "Cần cắm sạc khi phòng không có khách sử dụng dịch vụ"
+                ],
+                correct: 3
+            },
+            {
+                device: "Thiết bị 10: Cặp Micro Eduac",
+                question: "Đối với thiết bị Cặp Micro Eduac, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Mỗi micro dùng 2 viên pin 2A chỉ loại Beston và không dùng loại khác",
+                    "Dùng loại pin kiềm thông thường mua ở cửa hàng tiện lợi bên ngoài",
+                    "Sử dụng pin sạc dung lượng cao không giới hạn nhãn mác bất kỳ",
+                    "Mỗi micro dùng 1 viên pin dung lượng lớn đặc thù riêng biệt"
+                ],
+                correct: 0
+            },
+            {
+                device: "Thiết bị 10: Cặp Micro Eduac",
+                question: "Đối với thiết bị Cặp Micro Eduac, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Bọc đuôi micro là bắt buộc khách phải dùng theo quy định vệ sinh",
+                    "Mỗi phòng có thêm bọc đuôi micro kim sa giới thiệu cho khách hàng nếu khách hàng cần bọc",
+                    "Tuyệt đối không cấp bọc đuôi micro cho khách để tránh rác thải",
+                    "Chỉ cung cấp bọc đuôi khi khách VIP yêu cầu thêm đồ uống"
+                ],
+                correct: 1
+            },
+            {
+                device: "Thiết bị 11: Âm ly Eduac",
+                question: "Đối với thiết bị Âm ly Eduac, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Chỉ cần quan sát duy nhất thông số Bass và Treble trên mặt âm ly",
+                    "Phóng to thu nhỏ âm lượng tổng bằng một nút xoay Master duy nhất",
+                    "3 thông số chính cần quan sát Music, Mic, Effect trong đó Mic để tăng giảm âm lượng giọng, music để tăng giảm âm lượng nhạc",
+                    "Thông số Mic dùng để chỉnh độ vang số, Music dùng chỉnh micro"
+                ],
+                correct: 2
+            },
+            {
+                device: "Thiết bị 11: Âm ly Eduac",
+                question: "Đối với thiết bị Âm ly Eduac, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Để mức âm lượng tối đa cho tất cả các phòng để tạo sự sôi động",
+                    "Nhân viên không cần quan tâm đến việc ảnh hưởng tiếng ồn tới hàng xóm",
+                    "Chỉ bật tắt nguồn, tuyệt đối không được xoay chỉnh âm lượng nhạc",
+                    "Thao tác trên âm ly gồm bặt tắt nguồn, chỉnh âm lượng mic, nhạc to nhỏ tùy theo từng phòng để tránh ảnh hưởng tới hàng xóm"
+                ],
+                correct: 3
+            },
+            {
+                device: "Thiết bị 12: Bộ pin 2A Beston (sạc lại được)",
+                question: "Đối với thiết bị Bộ pin 2A Beston (sạc lại được), phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Bộ pin luôn cất trong tủ kỹ thuật để dự phòng",
+                    "Bộ pin được lắp sẵn trong micro để khách tự thay thế khi hết",
+                    "Để ngay trên bàn để micro để khách hàng thấy và tự bảo quản",
+                    "Cất tại quầy thu ngân chung của tòa nhà để quản lý kho"
+                ],
+                correct: 0
+            },
+            {
+                device: "Thiết bị 12: Bộ pin 2A Beston (sạc lại được)",
+                question: "Đối với thiết bị Bộ pin 2A Beston (sạc lại được), phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Chỉ sạc pin vào ca trực ban đêm khi không có khách thuê phòng",
+                    "Luôn tranh thủ sạc pin khi khách không sử dụng dịch vụ trong phòng",
+                    "Để pin cạn kiệt hoàn toàn mới bắt đầu cắm sạc lại một lần",
+                    "Không bao giờ sạc pin tại phòng mà phải mang ra trung tâm kỹ thuật"
+                ],
+                correct: 1
+            },
+            {
+                device: "Thiết bị 13: Sạc pin 2A Beston",
+                question: "Đối với thiết bị Sạc pin 2A Beston, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Sạc có chế độ tự ngắt thông minh khi pin đầy nên không cần quan sát",
+                    "Có thể cắm sạc qua đêm mà hoàn toàn không lo lắng về vấn đề gì",
+                    "Phải rút pin ra ngay khi đầy, nếu không có nguy cơ cháy nổ, vì sạc không tự ngắt",
+                    "Thiết bị tự động chuyển sang chế độ dòng điện nhỏ duy trì khi đầy"
+                ],
+                correct: 2
+            },
+            {
+                device: "Thiết bị 14: Router phát wifi",
+                question: "Đối với thiết bị Router phát wifi (C54 hoặc AX12), phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Dùng chung một tên wifi duy nhất cho toàn bộ các phòng trong hệ thống",
+                    "Mỗi tầng sử dụng chung một trạm phát wifi công cộng không phân tách",
+                    "Khách hàng sử dụng mạng 4G cá nhân, không cung cấp pass wifi riêng",
+                    "Mỗi phòng 1 wifi riêng - pass wifi khách"
+                ],
+                correct: 3
+            },
+            {
+                device: "Thiết bị 14: Router phát wifi",
+                question: "Đối với thiết bị Router phát wifi (C54 hoặc AX12), phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Khách hàng xin pass wifi có thể cho theo pass đã cấp cho từng phòng",
+                    "Tuyệt đối không được cung cấp pass wifi cho khách nếu không có quản lý duyệt",
+                    "Chỉ cung cấp pass wifi chung của quán, không dùng pass riêng của phòng",
+                    "Thu phí dịch vụ bổ sung khi khách hàng xin mật khẩu kết nối wifi"
+                ],
+                correct: 0
+            },
+            {
+                device: "Thiết bị 15: Ổ điện (10 lỗ)",
+                question: "Đối với thiết bị Ổ điện (10 lỗ), phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Trang bị vừa đủ đúng số lượng thiết bị hiện tại, không có lỗ dự phòng",
+                    "Trang bị dự để phòng phát sinh thiết bị",
+                    "Dùng để khách hàng cắm thoải mái các thiết bị cá nhân mang theo",
+                    "Là ổ điện chính dùng chung cho hệ thống chiếu sáng của phòng"
+                ],
+                correct: 1
+            },
+            {
+                device: "Thiết bị 15: Ổ điện (10 lỗ)",
+                question: "Đối với thiết bị Ổ điện (10 lỗ), phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Cho phép khách cắm thoải mái điện thoại và sạc dự phòng cá nhân",
+                    "Khách hàng có thể tự cắm thêm quạt mini cá nhân mang từ ngoài vào",
+                    "Không để khách cắm thêm dây sạc hoặc dây điện ngoại lai gây nguy cơ cháy nổ",
+                    "Khuyến khích khách tự cắm dây sạc laptop lên ổ điện bàn"
+                ],
+                correct: 2
+            },
+            {
+                device: "Thiết bị 15: Ổ điện (10 lỗ)",
+                question: "Đối với thiết bị Ổ điện (10 lỗ), phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Rút dây nguồn thoải mái vì các thiết bị có pin dự trữ bên trong",
+                    "Việc rút dây nguồn chỉ làm tắt tạm thời tivi, không ảnh hưởng gì khác",
+                    "Nhân viên được tự ý rút dây nguồn bất cứ lúc nào khi dọn phòng",
+                    "Tự ý rút dây cấp nguồn các thiết bị sẽ gây ngưng hoạt động kỹ thuật"
+                ],
+                correct: 3
+            },
+            {
+                device: "Thiết bị 16: Quạt chân quỳ",
+                question: "Đối với thiết bị Quạt chân quỳ, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Để cố định gần ổ điện",
+                    "Di chuyển quạt liên tục quanh phòng theo hướng khách ngồi",
+                    "Đặt cố định ở góc xa cửa ra vào, cách xa nguồn điện chính",
+                    "Treo quạt lên cao sát trần nhà để tăng không gian lưu thông"
+                ],
+                correct: 0
+            },
+            {
+                device: "Thiết bị 16: Quạt chân quỳ",
+                question: "Đối với thiết bị Quạt chân quỳ, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Bật quạt liên tục 24/7 kể cả lúc phòng không có khách thuê",
+                    "Chỉ bật khi có khách sử dụng dịch vụ",
+                    "Chỉ bật khi nhân viên vào dọn dẹp vệ sinh phòng sau khi khách về",
+                    "Bật quạt luân phiên theo khung giờ cài đặt tự động của hệ thống"
+                ],
+                correct: 1
+            },
+            {
+                device: "Thiết bị 17: Điều hòa Casper",
+                question: "Đối với thiết bị Điều hòa Casper, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Cài đặt nhiệt độ ở mức 18-20°C để làm lạnh siêu tốc cho phòng",
+                    "Để nhiệt độ tùy ý theo yêu cầu của khách hàng không giới hạn",
+                    "Luôn để 26-27°C, không để thấp hơn",
+                    "Luôn để mức 22-23°C là mức chuẩn chung cho mọi thời tiết"
+                ],
+                correct: 2
+            },
+            {
+                device: "Thiết bị 17: Điều hòa Casper",
+                question: "Đối với thiết bị Điều hòa Casper, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Giải thích rằng để nhiệt độ thấp 16°C sẽ giúp máy lạnh sâu và tiết kiệm điện hơn",
+                    "Đồng ý hạ nhiệt độ xuống mức thấp theo yêu cầu phàn nàn của khách",
+                    "Bật chế độ làm lạnh cực đại duy trì trong suốt thời gian khách hát",
+                    "Khách hàng sẽ hỏi sao không để 16-19 độ cho mát, giải thích là 26-27 độ là nhiệt độ lý tưởng, càng để thấp tưởng mát hóa ra lại không vì khi chênh lệch nhiệt độ quá lớn, điều hòa sẽ không mát thực sự"
+                ],
+                correct: 3
+            },
+            {
+                device: "Thiết bị 17: Điều hòa Casper",
+                question: "Đối với thiết bị Điều hòa Casper, phát biểu hoặc lưu ý nào sau đây là chính xác?",
+                options: [
+                    "Khách hàng sẽ không tự chỉnh điều hòa mà luôn cần tới nhân viên mở tủ lấy điều khiển chỉnh sau đó nhân viên cất luôn",
+                    "Giao thẳng điều khiển điều hòa cho khách tự cầm và tự chỉnh suốt buổi",
+                    "Để điều khiển trên bàn để khách hàng chủ động bấm khi thấy nóng",
+                    "Hướng dẫn khách cách bấm tăng giảm nhiệt độ trên màn hình tivi"
+                ],
+                correct: 0
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let userData = { name: "", phone: "", mail: "" };
+        let timerInterval = null;
+        let timeLeft = 20 * 60; // 20 minutes in seconds
+
+        const infoForm = document.getElementById("info-form");
+        const screenLogin = document.getElementById("screen-login");
+        const screenQuiz = document.getElementById("screen-quiz");
+        const screenResults = document.getElementById("screen-results");
+
+        const progressText = document.getElementById("progress-text");
+        const progressFill = document.getElementById("progress-fill");
+        const qDeviceMeta = document.getElementById("q-device-meta");
+        const qText = document.getElementById("q-text");
+        const optionsContainer = document.getElementById("options-container");
+        const btnNextQ = document.getElementById("btn-next-q");
+        const timerCountdown = document.getElementById("timer-countdown");
+
+        infoForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            userData.name = document.getElementById("input-name").value.trim();
+            userData.phone = document.getElementById("input-phone").value.trim();
+            userData.mail = document.getElementById("input-mail").value.trim();
+
+            if (!userData.name || !userData.phone || !userData.mail) {
+                alert("Vui lòng điền đầy đủ thông tin cá nhân!");
+                return;
+            }
+
+            // Switch to Quiz Screen
+            screenLogin.classList.remove("active");
+            screenQuiz.classList.add("active");
+
+            startTimer();
+            loadQuestion(currentQuestionIndex);
+        });
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitQuiz(true);
+                    return;
+                }
+                timeLeft--;
+                let m = Math.floor(timeLeft / 60);
+                let s = timeLeft % 60;
+                timerCountdown.textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        function loadQuestion(index) {
+            const q = quizData[index];
+            progressText.textContent = `Câu ${index + 1} / ${quizData.length}`;
+            progressFill.style.width = `${((index + 1) / quizData.length) * 100}%`;
+
+            qDeviceMeta.textContent = q.device;
+            qText.textContent = q.question;
+
+            optionsContainer.innerHTML = "";
+            q.options.forEach((optText, oIdx) => {
+                const optDiv = document.createElement("div");
+                optDiv.className = "option-item";
+                if (userAnswers[index] === oIdx) {
+                    optDiv.classList.add("selected");
+                }
+
+                optDiv.innerHTML = `
+                    <div class="option-radio"></div>
+                    <div>${String.fromCharCode(65 + oIdx)}. ${optText}</div>
+                `;
+
+                optDiv.addEventListener("click", () => {
+                    playSound('select');
+                    userAnswers[index] = oIdx;
+                    document.querySelectorAll(".option-item").forEach(el => el.classList.remove("selected"));
+                    optDiv.classList.add("selected");
+                });
+
+                optionsContainer.appendChild(optDiv);
+            });
+
+            if (index === quizData.length - 1) {
+                btnNextQ.textContent = "Nộp bài ✔";
+            } else {
+                btnNextQ.textContent = "Câu sau ▶";
+            }
+        }
+
+        btnNextQ.addEventListener("click", () => {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion(currentQuestionIndex);
+            } else {
+                if (confirm("Bạn có chắc chắn muốn nộp bài kiểm tra không?")) {
+                    clearInterval(timerInterval);
+                    submitQuiz(false);
+                }
+            }
+        });
+
+        function submitQuiz(isTimeout) {
+            if (isTimeout) {
+                alert("Đã hết thời gian làm bài! Hệ thống sẽ tự động nộp bài.");
+            }
+
+            playSound('success');
+
+            screenQuiz.classList.remove("active");
+            screenResults.classList.add("active");
+
+            // Calculate score out of 10 scaled or raw
+            let correctCount = 0;
+            quizData.forEach((q, idx) => {
+                if (userAnswers[idx] === q.correct) {
+                    correctCount++;
+                }
+            });
+
+            const scoreOn10 = ((correctCount / quizData.length) * 10).toFixed(1);
+            document.getElementById("final-score-val").textContent = `${correctCount}/${quizData.length} (${scoreOn10}/10)`;
+
+            let remark = "Xuất sắc! Nắm vững toàn bộ kỹ thuật thiết bị.";
+            if (scoreOn10 < 5) {
+                remark = "Cần ôn tập lại kiến thức vận hành thiết bị phòng.";
+            } else if (scoreOn10 < 8) {
+                remark = "Khá tốt! Tuy nhiên vẫn còn một số điểm cần lưu ý.";
+            }
+            document.getElementById("final-score-remark").textContent = remark;
+
+            // Render review list
+            const reviewContainer = document.getElementById("review-list-container");
+            reviewContainer.innerHTML = "";
+
+            quizData.forEach((q, idx) => {
+                const userChoice = userAnswers[idx];
+                const isCorrect = userChoice === q.correct;
+
+                const card = document.createElement("div");
+                card.className = `review-card ${isCorrect ? 'is-correct' : 'is-incorrect'}`;
+
+                let userAnsText = userChoice !== null ? `${String.fromCharCode(65 + userChoice)}. ${q.options[userChoice]}` : "Chưa trả lời";
+                let correctAnsText = `${String.fromCharCode(65 + q.correct)}. ${q.options[q.correct]}`;
+
+                card.innerHTML = `
+                    <div class="review-q-title">Câu ${idx + 1}: ${q.question}</div>
+                    <div class="review-ans-detail">
+                        <div>Lựa chọn của bạn: <span style="color:${isCorrect ? '#10b981' : '#ef4444'}">${userAnsText}</span></div>
+                        ${!isCorrect ? `<div>Đáp án đúng: <span style="color:#10b981">${correctAnsText}</span></div>` : ''}
+                    </div>
+                `;
+                reviewContainer.appendChild(card);
+            });
+
+            // Calculate time used
+            let timeUsedSecs = (20 * 60) - timeLeft;
+            let mUsed = Math.floor(timeUsedSecs / 60);
+            let sUsed = timeUsedSecs % 60;
+            let timeUsedStr = `${mUsed} phút ${sUsed} giây`;
+
+            // Send to Telegram
+            sendResultToTelegram({
+                name: userData.name,
+                phone: userData.phone,
+                mail: userData.mail,
+                score: scoreOn10,
+                timeUsed: timeUsedStr
+            });
+        }
+
+        /* ============================================================
+           TELEGRAM AUTO-SEND CONFIG
+           ============================================================ */
+        const TELEGRAM_BOT_TOKEN = "8897246108:AAGwlbmZ7UdMppbjE3yViIBEE8gbqkiSVC4";
+        const TELEGRAM_CHAT_ID = "1819630444";
+
+        function sendResultToTelegram(data){
+            if(!TELEGRAM_CHAT_ID) return;
+            const text =
+`📋 KẾT QUẢ BÀI KIỂM TRA — NEON NEST THIẾT BỊ PRIVATE ROOM
+👤 Họ tên: ${data.name}
+📞 SĐT: ${data.phone}
+✉️ Email: ${data.mail}
+✅ Điểm số: ${data.score}/10
+🕒 Thời gian làm bài: ${data.timeUsed}
+📅 ${new Date().toLocaleString('vi-VN')}`;
+            const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+            fetch(url, {
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: text })
+            }).catch(()=>{ /* im lặng nếu lỗi mạng */ });
+        }
+    </script>
+</body>
+</html>
